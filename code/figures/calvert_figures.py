@@ -95,9 +95,9 @@ for r, key in enumerate(["vc", "benzene"]):
         ax.scatter(xx[m], yy[m], s=22, color=BLUE, edgecolor="white", linewidth=0.5, zorder=3, label="Detected")
         m = nd & ~low
         ax.scatter(xx[m], yy[m], s=22, facecolor="white", edgecolor=BLUE, linewidth=1.0, zorder=3,
-                   label="Not detected (plotted at half the smallest detected value)")
+                   label="Not detected")
         ax.scatter(xx[low], yy[low], s=24, marker="<", facecolor=np.where(nd[low], "white", BLUE), edgecolor=BLUE,
-                   linewidth=1.0, zorder=3, label="Predicted below 0.01 (plotted at left)")
+                   linewidth=1.0, zorder=3, label="Predicted below 0.01 µg/m³")
         ax.set_xscale("log"); ax.set_yscale("log")
         ax.set_xlim(LO * 0.8, HI); ax.set_ylim(LO * 0.8, HI); ax.set_aspect("equal")
         ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
@@ -106,18 +106,15 @@ for r, key in enumerate(["vc", "benzene"]):
         det = ~nd
         print(f"S2 {site} {key}: rho {rho:.2f}, n {len(g)}, non-detects {int(nd.sum())}, predicted < {LO}: {int(low.sum())}, "
               f"within a factor of 10 (detected): {np.mean((x.values[det] / y.values[det] >= 0.1) & (x.values[det] / y.values[det] <= 10)):.2f}")
-        if r == 0: ax.set_title(S.MONITOR_LABEL[site], fontsize=9)
+        # 19 Nov 2026: no titles or headlines on the figures (co-author request); that text is in the captions.
+        ax.set_title("abcd"[2 * r + c], loc="left", fontsize=9, fontweight="bold")
         if c == 0: ax.set_ylabel(f"Measured {S.POLLUTANT_LABEL[key].lower()} (µg/m³)")
         ax.set_xlabel(f"HYSPLIT predicted {S.POLLUTANT_LABEL[key].lower()} (µg/m³)")
         rows += [{"date": a, "monitor": site, "pollutant": key, "predicted_ugm3": b, "measured_ugm3": m}
                  for a, b, m in zip(g.date, x, y)]
-axes[0, 0].text(0.04, 0.94, "predicted too low", transform=axes[0, 0].transAxes, ha="left", fontsize=7, color="#555555")
-axes[0, 0].text(0.97, 0.04, "predicted too high", transform=axes[0, 0].transAxes, ha="right", fontsize=7, color="#555555")
-fig.tight_layout(rect=(0, 0, 1, 0.92))
-fig.suptitle("HYSPLIT predictions against measurements, by monitor", x=0.01, ha="left", fontsize=10, fontweight="bold",
-             y=0.995)
+fig.tight_layout(rect=(0, 0, 1, 0.95))
 h, l = axes[1, 0].get_legend_handles_labels()
-fig.legend(h, l, loc="upper left", bbox_to_anchor=(0.01, 0.965), ncol=3, fontsize=6.5)
+fig.legend(h, l, loc="upper left", bbox_to_anchor=(0.01, 0.995), ncol=3, fontsize=6.5)
 S.save(fig, "FigS2_hysplit_predicted_vs_measured", pd.DataFrame(rows), supplementary=True)
 
 # =====================================================================================================

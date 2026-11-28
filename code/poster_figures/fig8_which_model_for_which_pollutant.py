@@ -68,14 +68,14 @@ def main():
     ax.set_ylim(0, 0.8)
     ax.set_yticks(np.arange(0, 0.81, 0.2))
     ax.set_ylabel("Within-monitor Spearman ρ with measured level")
-    ax.text(0.5, 0.74, "Made at the complex", ha="center", fontsize=12.5, weight="bold", color=S.INK)
-    ax.text(3.6, 0.74, "Many sources (traffic, fuels, regional)", ha="center", fontsize=12.5, weight="bold", color=S.INK)
+    # 19 Nov 2026: no titles or headlines on the figures (co-author request); that text is in the captions.
+    # The dashed line separates chemicals made at the complex (left) from those with many sources (right).
     from matplotlib.patches import Patch
-    ax.legend(handles=[Patch(fc=S.ORI_COL, ec=S.EDGE, lw=0.8, label="ORI (trapping forecast)"),
-                       Patch(fc=S.HYS_COL, ec=S.EDGE, lw=0.8, label="HYSPLIT (plume model)")],
-              loc="upper right", bbox_to_anchor=(1.0, 0.93), frameon=False, fontsize=11.5)
+    ax.legend(handles=[Patch(fc=S.ORI_COL, ec=S.EDGE, lw=0.8, label="ORI"),
+                       Patch(fc=S.HYS_COL, ec=S.EDGE, lw=0.8, label="HYSPLIT")],
+              loc="upper right", frameon=False, fontsize=11.5)
     S.grid_y(ax)
-    ax.set_title("a.  ORI and HYSPLIT by pollutant",
+    ax.set_title("a",
                  loc="left", fontsize=13.5, weight="bold", color=S.INK)
 
     # ---- b
@@ -103,10 +103,8 @@ def main():
     bx.set_ylabel("Within-monitor Spearman ρ")
     bx.legend(loc="upper right", frameon=False, fontsize=11, ncol=2)
     S.grid_y(bx)
-    bx.set_title("b.  Adding hours downwind to ORI", loc="left", fontsize=13.5, weight="bold", color=S.INK)
+    bx.set_title("b", loc="left", fontsize=13.5, weight="bold", color=S.INK)
 
-    fig.suptitle("Which model for which pollutant (post hoc)",
-                 fontsize=15, weight="bold", color=S.INK, y=1.02)
     fig.tight_layout(w_pad=3)
     S.save(fig, "Fig5_which_model_for_which_pollutant", pd.DataFrame(rows))
 

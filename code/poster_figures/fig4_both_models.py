@@ -48,7 +48,7 @@ def grade(d, y, score):
 
 
 def panel(ax, st, model, y, show_ylabel=True, title=None, ytop=None):
-    color = S.ORI_COL     # each panel is titled with its model, so both use white (below) and blue (above)
+    color = S.ORI_COL     # the tick labels name the model, so both use white (below) and blue (above)
     lo, hi = st["pct_below"], st["pct_above"]
     ax.bar([0, 1], [lo, hi], width=0.5, color=["white", color], edgecolor=S.EDGE, linewidth=0.8, zorder=2)
     top = ytop if ytop is not None else max(hi, lo)   # shared within a pair of panels (review item 9)
@@ -58,9 +58,9 @@ def panel(ax, st, model, y, show_ylabel=True, title=None, ytop=None):
     ax.set_xlim(-0.45, 1.45)
     ax.set_xticks([0, 1])
     if model == "ORI":
-        ax.set_xticklabels(["Forecast below median", "Forecast above median"])
+        ax.set_xticklabels(["ORI below median", "ORI above median"])
     else:
-        ax.set_xticklabels(["Predicted plume below median", "Predicted plume above median"])
+        ax.set_xticklabels(["HYSPLIT prediction below median", "HYSPLIT prediction above median"])
     if show_ylabel:
         ax.set_ylabel(f"% of monitor-days that were\nhigh-{LABEL[y]} days" if y != "total_voc"
                       else "% of monitor-days that were high-VOC days")
@@ -94,10 +94,9 @@ def main():
     so, sh = grade(d, y, S.ORI_SCORE), grade(d, y, SCORE[y])
     fig, (a1, a2) = plt.subplots(1, 2, figsize=(16.5, 6.9))
     yt = max(so["pct_above"], so["pct_below"], sh["pct_above"], sh["pct_below"])
-    panel(a1, so, "ORI", y, title="ORI model: trapping forecast\nhigher forecast → more high-VOC days", ytop=yt)
-    panel(a2, sh, "HYSPLIT", y, title="HYSPLIT model: plume transport\nmore predicted plume → more high-VOC days", ytop=yt)
-    fig.suptitle("Both models, graded the same way: high-VOC days (top 25% at each monitor) at the Calvert community "
-                 "monitors", fontsize=15.5, weight="bold", color=S.INK, y=1.0)
+    # 19 Nov 2026: no titles or headlines on the figures (co-author request); that text is in the captions.
+    panel(a1, so, "ORI", y, title="a", ytop=yt)
+    panel(a2, sh, "HYSPLIT", y, title="b", ytop=yt)
     fig.tight_layout(w_pad=4.0)
     rows += [row("ORI", y, so), row("HYSPLIT", y, sh)]
     for m, st in (("ORI", so), ("HYSPLIT", sh)):
@@ -112,14 +111,12 @@ def main():
         so, sh = grade(d, y, S.ORI_SCORE), grade(d, y, SCORE[y])
         name = "Vinyl chloride" if y == "vc" else "Benzene"
         yt = max(so["pct_above"], so["pct_below"], sh["pct_above"], sh["pct_below"])
-        panel(axes[r, 0], so, "ORI", y, title=f"{name}: ORI model (trapping forecast)", ytop=yt)
-        panel(axes[r, 1], sh, "HYSPLIT", y, title=f"{name}: HYSPLIT model (predicted {LABEL[y]})", ytop=yt)
+        panel(axes[r, 0], so, "ORI", y, title="ac"[r], ytop=yt)
+        panel(axes[r, 1], sh, "HYSPLIT", y, title="bd"[r], ytop=yt)
         rows += [row("ORI", y, so), row("HYSPLIT", y, sh)]
         for m, st in (("ORI", so), ("HYSPLIT", sh)):
             print(f"{y:<10} {m:<8} below {st['pct_below']:.1f}% above {st['pct_above']:.1f}% ratio {st['ratio']:.2f} "
                   f"CMH OR {st['cmh_or']:.2f} p {st['cmh_p']:.2g} n {st['n']} {st['per_monitor']}")
-    fig.suptitle("Both models on the same monitor-days: high vinyl chloride and benzene days (top 25% at each monitor)",
-                 fontsize=15.5, weight="bold", color=S.INK, y=1.0)
     fig.tight_layout(w_pad=4.0, h_pad=3.0)
     S.save(fig, "FigA2_both_models_vinyl_chloride_and_benzene", pd.DataFrame(rows))
 

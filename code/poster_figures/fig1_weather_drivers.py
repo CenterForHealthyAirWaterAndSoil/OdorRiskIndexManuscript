@@ -64,7 +64,7 @@ def main():
         rho, p = spearmanr(d[col], d.complaints)
         b = fixed_bins(d[col].to_numpy(), d.complaints.to_numpy(), w)
         ax.scatter(b["bin"], b["mean"], s=55, color=S.ORI_COL, edgecolor="black", linewidth=0.9, zorder=3)
-        ax.set_title(title, fontsize=13, weight="bold", color="black", pad=8)
+        # 19 Nov 2026: no titles or headlines on the figures (co-author request); that text is in the captions.
         ax.set_xlabel(xl, fontsize=11)
         ax.set_ylabel("Average Daily Complaints", fontsize=11)
         ax.tick_params(labelsize=10)

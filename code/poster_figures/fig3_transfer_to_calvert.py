@@ -80,7 +80,7 @@ def main():
                             "Higher-risk half of days\n(forecast above median)"])
         ax.set_ylabel(ylab)
         S.grid_y(ax)
-        ax.set_title(title, loc="left", fontsize=16, weight="bold", color=S.INK, pad=10)
+        # 19 Nov 2026: no titles or headlines on the figures (co-author request); that text is in the captions.
         rows.append(dict(pollutant=y, units=ylab.split("(")[-1].rstrip(")"), mean_lower_half=round(lo, 4),
                          mean_higher_half=round(hi, 4), ratio=round(st["ratio"], 3), p_joint_date_permutation=st["p"],
                          permutations=B, monitor_days_higher=st["n_hi"], monitor_days_lower=st["n_lo"],
@@ -91,8 +91,6 @@ def main():
                          split="above vs at-or-below each monitor's own median forecast"))
         print(f"{title:<15} lower {lo:.3f} higher {hi:.3f} ratio {st['ratio']:.3f} p {st['p']:.4f} | EL "
               f"{st['ratio_elementary']:.2f} JR {st['ratio_johnson_riley']:.2f} geo {st['geo_mean_monitor_ratio']:.3f}")
-    fig.suptitle("When the model forecast higher risk, the monitors measured more VOCs", fontsize=19, weight="bold",
-                 color=S.INK, y=1.0)
     fig.tight_layout(w_pad=3.0)
     S.save(fig, "Fig4_transfer_to_Calvert_City", pd.DataFrame(rows))
 

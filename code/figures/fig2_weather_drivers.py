@@ -86,7 +86,8 @@ def draw(daily, keys, stats, name, supplementary):
         ax.plot(b["bin_center"], b["mean_daily_complaints"], "o", color="#0072B2", ms=3.8,
                 mec="black", mew=0.5)
         figstyle.clean(ax)
-        ax.set_title(f"{chr(97 + i)}   {title}", loc="left", pad=6)
+        # 19 Nov 2026: no titles or headlines on the figures (co-author request); that text is in the captions.
+        ax.set_title(chr(97 + i), loc="left", pad=6)
         if key == "wind_speed":
             ax.xaxis.set_major_locator(MaxNLocator(integer=True))
         if key == "boundary_layer_height":

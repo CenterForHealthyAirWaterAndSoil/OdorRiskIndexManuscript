@@ -18,9 +18,10 @@ variable. Panels a to d repeat Figure 2.
   (g) precipitation -0.10, (h) surface pressure +0.15; all p < 0.001.
 
 **Figure S2. HYSPLIT predictions against measurements, by monitor.** Measured against HYSPLIT-predicted daily vinyl
-chloride (top) and benzene (bottom) at each community monitor, on the 141 sampling dates (282 monitor-days). Both axes
+chloride (a, b) and benzene (c, d) at Calvert City Elementary, 1.5 mi from the complex (a, c), and Johnson-Riley Road,
+0.55 mi (b, d), on the 141 sampling dates (282 monitor-days). Both axes
 are logarithmic and cover the same range, so the solid line marks where the prediction equals the measurement; points
-below it are predicted too high. Dotted lines mark a factor of 10 either side.
+below it are predicted too high and points above it too low. Dotted lines mark a factor of 10 either side.
 - Filled points are detections. Open points are non-detects, plotted at half the smallest detected value in that panel.
   Triangles at the left edge are days with a prediction below 0.01 µg/m³.
 - Vinyl chloride: Calvert City Elementary rho 0.49, Johnson-Riley Road 0.68 (n = 141 each). Benzene: 0.27 and 0.30.

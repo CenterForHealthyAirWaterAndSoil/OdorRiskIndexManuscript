@@ -36,7 +36,8 @@ def main():
         ax.set_xticks(x)
         ax.set_xticklabels(labels, fontsize=10)
         ax.set_xlabel("Out-of-sample ORI decile (equal-count bins)", fontsize=12)
-        ax.set_title(city, loc="left", fontsize=15, weight="bold")
+        # 19 Nov 2026: no titles or headlines on the figures (co-author request); that text is in the captions.
+        ax.set_title("a" if city == "Pittsburgh" else "b", loc="left", fontsize=15, weight="bold")
         ax2 = ax.twinx()
         ax2.plot(x, g.event_pct, "-o", color=S.ORI_COL, lw=3, ms=7, zorder=4)
         ax2.set_ylim(0, max(40, g.event_pct.max() * 1.25))

@@ -89,7 +89,8 @@ def main():
            Line2D([], [], marker="s", ms=13, mfc="none", mec=S.INK, mew=1.4, ls="none",
                   label="Complex and monitors (panel b)")]
     ax.legend(handles=leg, loc="lower left", fontsize=11, frameon=True)
-    ax.set_title("a.  Study area: 32 census tracts around Calvert City, KY", loc="left", fontsize=14, weight="bold",
+    # 19 Nov 2026: no titles or headlines on the figures (co-author request); that text is in the captions.
+    ax.set_title("a", loc="left", fontsize=14, weight="bold",
                  color=S.INK)
     ax.set_xticks([])
     ax.set_yticks([])
@@ -152,7 +153,7 @@ def main():
                           label="Earlier VOC monitor (2011-2022)"))
     bx.legend(handles=leg, loc="lower right", fontsize=11, frameon=True)
     F1.scalebar(bx, ZOOM["lon0"] + 0.006, ZOOM["lat0"] + 0.004, 1, ticks=[0, 0.5, 1])
-    bx.set_title("b.  The complex, modeled facilities, and air monitors", loc="left", fontsize=14, weight="bold",
+    bx.set_title("b", loc="left", fontsize=14, weight="bold",
                  color=S.INK)
     fig.tight_layout(w_pad=4)
     S.save(fig, "Fig1_study_area_map", pd.DataFrame(rows))

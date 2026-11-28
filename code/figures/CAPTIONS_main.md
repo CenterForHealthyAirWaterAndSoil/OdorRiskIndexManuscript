@@ -4,7 +4,8 @@ Seven figures for the main text (1 to 7, numbered in the order the paper cites t
 same with any color vision and in grayscale print. Test statistics are given in these captions, not on the figures. Each
 figure has a PNG (300 dpi), a PDF and, where it plots numbers, a `_data.csv` of exactly what is plotted. Since
 11 November 2026 the ORI in every figure is the 2026 refit, trained on one ERA5 weather source (DEVIATIONS 40); the
-earlier version's figures are in the 2026-11-03 package.
+earlier version's figures are in the 2026-11-03 package. Since 19 November 2026 the figures carry no titles or
+headlines; panels are lettered where a caption refers to them.
 
 
 **Figure 1. Study area map.**
@@ -27,8 +28,8 @@ speed, boundary layer height, diurnal temperature range and temperature.
   range +0.53, temperature +0.28; all p < 0.001.
 
 **Figure 3. Calibration in the training cities.** Mean reports per zip-code day (white bars, left axis) and the share of
-zip-code days that were odor events (blue line, right axis), by decile of the out-of-sample ORI, in Pittsburgh and
-Louisville.
+zip-code days that were odor events (blue line, right axis), by decile of the out-of-sample ORI, in (a) Pittsburgh and
+(b) Louisville.
 - Out of sample: each calendar month is predicted by a model fit without that month (day of week at its average effect).
 - Pittsburgh: 329,346 zip-code days; event days rise from 2.1% in the lowest decile to 31.2% in the highest (12.7% overall).
 - Louisville: 95,544 zip-code days; 0.5% to 23.7% (5.4% overall).
@@ -48,6 +49,7 @@ higher-risk (blue) forecast days at the two community monitors.
 282 monitor-days (141 dates, 2023-2025). ORI is blue and HYSPLIT white; in (b), hours downwind is white with diagonal lines and ORI +
 hours downwind is blue with diagonal lines. Verdicts come from date-bootstrap 95% CIs of the paired difference. This comparison was
 specified after the individual results were known, and its CIs are not adjusted for multiple comparisons.
+- In (a), chemicals made at the complex are left of the dashed line and chemicals with many sources are right of it.
 - (a) HYSPLIT ranks the two chemicals made at the complex better:
   - vinyl chloride 0.59 vs 0.42 (CI of the difference -0.29 to -0.05);
   - EDC 0.64 vs 0.43 (-0.35 to -0.08).
@@ -69,13 +71,14 @@ Risk Index by census tract, with a multi-day outlook (nwright083.github.io/weath
 ## Appendix
 
 **Figure A1. Both models scored against the same monitor-days.** The share of monitor-days that were high total-VOC
-days (top 25% at that monitor), below (white) vs above (blue) each monitor's median ORI forecast and median
+days (top 25% at that monitor), below (white) vs above (blue) each monitor's median (a) ORI forecast and (b) median
 HYSPLIT prediction.
 - Sample: the same 282 monitor-days (141 sampling days, 2023-2025) as the main results.
 - ORI: 15% vs 36% (2.3 times). HYSPLIT: 15% vs 36% (2.5 times). Both p < 0.001.
 - Cochran-Mantel-Haenszel test, stratified by monitor.
 
-**Figure A2. The same comparison for vinyl chloride and benzene.** The same 282 monitor-days as Figure A1. High vinyl
+**Figure A2. The same comparison for vinyl chloride and benzene.** (a) Vinyl chloride, ORI; (b) vinyl chloride,
+HYSPLIT; (c) benzene, ORI; (d) benzene, HYSPLIT. The same 282 monitor-days as Figure A1. High vinyl
 chloride days must also be detections.
 - Vinyl chloride: ORI 13% vs 44% (3.4 times); HYSPLIT 8% vs 49% (6.3 times); both p < 0.001.
 - Benzene: ORI 24% vs 51% (2.1 times, p < 0.001); HYSPLIT 31% vs 44% (1.4 times, p = 0.03).
