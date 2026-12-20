@@ -1,18 +1,25 @@
-"""Appendix Figures A1 and A2 (poster Figure 4, moved to the appendix 3 Nov 2026): both models graded the same way on
-the same monitor-days.
+"""Paper Figures S7 and S8 (files FigA1_... and FigA2_...; poster Figure 4, moved to the appendix 3 Nov 2026): both
+models graded the same way on the same monitor-days.
 
-Same layout as the poster panel, in black and gray (light gray below-median bars, black ORI / mid-gray HYSPLIT
-above-median bars, % of monitor-days that were high-VOC days). Ratios and CMH p values are in the captions. What changed from the poster (57 pooled monitor-days, cap-50k HYSPLIT, Fisher exact test):
-  * dates: every date with a finished, corrected HYSPLIT run (150,000-particle cap): the 156 new dates plus the 33
-    poster dates re-run (validation/all_plume_dates_full.txt, 189 dates); every residential monitor-day on them
-    with a valid measurement (Elementary and Johnson-Riley). The cap-50k poster runs are never used;
-  * ORI: the 2026 refit on ERA5 inputs (f_refit; DEVIATIONS 40); HYSPLIT: the 7-species predicted
-    sum for total VOC and the species-matched prediction for vinyl chloride and benzene (as run_plume.py);
-  * WITHIN-MONITOR: each monitor-day is "above median" if its score is above that monitor's own median, and a
-    "high-VOC day" if its measurement is in that monitor's own top 25% (vinyl chloride high days must also be
-    detections, as hi_days in run_plume.py). This removes the between-monitor confounding the judges flagged;
+Figure S7 (FigA1_both_models_same_monitor_days): total VOC, the poster's metric. Figure S8
+(FigA2_both_models_vinyl_chloride_and_benzene): vinyl chloride and benzene, the pre-registered endpoints.
+Same layout as the poster panel. Every bar is the % of monitor-days that were high-VOC days. The lower bar (score at or
+below the monitor's median) is white and the upper bar (score above it) is blue, with a dark outline for both models;
+the tick labels name the model. Ratios and CMH p values are in the captions. What changed from the poster (57 pooled
+monitor-days, cap-50k HYSPLIT, Fisher exact test):
+  * dates: S.plume_monitor_days_full() starts from every date with a finished, corrected HYSPLIT run (150,000-particle
+    cap; validation/all_plume_dates_full.txt, 189 dates; the cap-50k poster runs are never used). main() then keeps
+    the 141 dates on which both residential monitors (Elementary and Johnson-Riley) have valid vinyl chloride and
+    benzene: 282 monitor-days (the assert in main() checks both counts). The same monitor-days are used for all three
+    pollutants. The poster's own days are included (DEVIATIONS 39);
+  * ORI: the 2026 refit on ERA5 inputs (f_refit; DEVIATIONS 40). HYSPLIT: for total VOC, the sum of the seven modeled
+    species (pred_sum7); for vinyl chloride and benzene, the species-matched prediction (p_vinyl_chloride,
+    p_benzene), as in run_plume.py;
+  * WITHIN-MONITOR: a monitor-day is "above median" if its score is strictly above that monitor's own median (a tie
+    counts as not above). It is a "high-VOC day" if its measurement is at or above that monitor's own 75th percentile
+    (pandas quantile(0.75); ties count as high). For vinyl chloride a high day must also be above zero, as hi_days in
+    run_plume.py. This removes the between-monitor confounding the judges flagged;
   * statistic: ratio of the two shares, and a Cochran-Mantel-Haenszel test stratified by monitor (not Fisher).
-Fig A1: total VOC (the poster's metric). Fig A2: vinyl chloride and benzene (the pre-registered endpoints).
 """
 import numpy as np
 import pandas as pd
@@ -85,7 +92,7 @@ def main():
     d = d.dropna(subset=["vc", "benzene"])
     d = d[d.groupby("date").site.transform("nunique") == 2].copy()
     assert d.date.nunique() == 141 and len(d) == 282, (d.date.nunique(), len(d))
-    # all dates, including the poster's days (DEVIATIONS 39)
+    # the poster's own days are included (DEVIATIONS 39)
     print(f"{d.date.nunique()} dates, {len(d)} residential monitor-days ({d.groupby('site').size().to_dict()})")
     rows = []
 

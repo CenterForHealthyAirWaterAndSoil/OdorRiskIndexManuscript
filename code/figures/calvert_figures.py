@@ -1,11 +1,32 @@
-"""Calvert City supplementary figures S2-S8 (rebuilt 2026-11-02 for the full HYSPLIT run).
+"""Calvert City supplementary figures S2-S8 of the package (rebuilt 2026-11-02 for the full HYSPLIT run).
+None of these is a main figure of the paper except the S2 block: its file FigS2_hysplit_predicted_vs_measured is the
+paper's Figure S9. The other blocks draw package figures that are not in the paper.
 
 The main figures are the updated poster figures (04_code/poster_figures/). This script reads only the package's own
 datasets (02_analysis_datasets, 05_results). Statistics follow the pre-registered plans: within-monitor Spearman rho
-(each monitor separately; "both monitors" = mean of the two, on dates both sampled), 95% CIs from 2,000 date-cluster
-bootstrap resamples. HYSPLIT panels use the headline sample: the 156 new dates (DEVIATIONS 16 and 22).
-Drawn in black and gray (figstyle.py). Test statistics and sample notes are printed when the script runs and are
-quoted in 06_figures/supplementary/CAPTIONS.md; they are not drawn on the panels.
+(each monitor separately; "both monitors" = mean of the two, on dates both sampled). Where a block draws 95% CIs it
+uses percentile bootstrap intervals: S3 resamples the monitor-days of one monitor and year (1,000 resamples), S5
+resamples dates (1,000 resamples; both monitors' rows of a date go together). The module default of 2,000 resamples
+(B) is not used by any block.
+
+Samples, by block:
+  * S2 (paper Figure S9): the 141 dates in 2023 to 2025 on which both community monitors have valid vinyl chloride
+    and benzene and a HYSPLIT vinyl chloride prediction (282 monitor-days; the block asserts both counts). This
+    includes the poster's window. It does not use the 156-date sample. Drawn in blue (#0072B2); detected samples are
+    filled points and non-detects are open points. Predictions below 0.01 ug/m3 are plotted at 0.01 as left-pointing
+    triangles. Non-detects are plotted at half the smallest detected value of that panel. Both axes are log scales
+    with the same range, with the line of equal values and the lines at 10 times and 0.1 times. The script prints
+    (does not save as a figure) each monitor's within-monitor rho, n, the number of non-detects, the number of
+    predictions below 0.01 and the share of detected samples whose prediction is within a factor of 10 of the
+    measurement. The data CSV holds the unclipped predictions and the measurements.
+  * S3 (HYSPLIT rows), S6 and S7 use the headline HYSPLIT sample: the 156 new dates (the 271 monitor-days in `pl`;
+    DEVIATIONS 16 and 22). S7 reads 05_results/hysplit/plume_results_new156.json.
+  * S3 (ORI rows) uses the dates outside the poster's window (`new`). S4, S5 and S8 read their own result files
+    (species_sweep_refit.csv, calvert_new_dates_with_baseline_indices.csv, lead_sensitivity.json) and print their
+    own sample sizes.
+Colors: S2 is blue. The other blocks are drawn in black and gray (figstyle.py: ORI black, HYSPLIT mid gray). Test
+statistics and sample notes are printed when the script runs and are quoted in 06_figures/supplementary/CAPTIONS.md;
+they are not drawn on the panels.
 Run: ~/weather-varaible-analysis/.venv/bin/python 04_code/figures/calvert_figures.py
 """
 import os, sys, json
@@ -71,13 +92,15 @@ def mean_ci(v, B=B):
 
 
 # =====================================================================================================
-# S2. HYSPLIT predicted vs measured, per monitor
+# S2. HYSPLIT predicted vs measured, per monitor (the paper's Figure S9; blue; 141 dates, 282 monitor-days)
 # =====================================================================================================
 from matplotlib.ticker import FuncFormatter, LogLocator, NullFormatter
 # the paper's sample: every 2023-2025 date on which both community monitors have vinyl chloride and benzene (141 dates)
 s2 = md[md.site.isin(S.MONITORS) & md.vc.notna() & md.benzene.notna() & md.p_vinyl_chloride.notna()].copy()
 s2 = s2[s2.groupby("date").site.transform("nunique") == 2]
 assert s2.date.nunique() == 141 and len(s2) == 282, (s2.date.nunique(), len(s2))
+# LO is both the plot floor and the cut for the left-pointing triangles: predictions below it are drawn at LO.
+# Non-detects (measured <= 0 after the ppbC to ug/m3 conversion) are drawn at half the smallest detected value in the panel.
 BLUE, LO, HI = "#0072B2", 0.01, 30          # both axes share one range, so the line of equal values runs at 45 degrees
 fig, axes = plt.subplots(2, 2, figsize=(6.6, 6.6))
 rows = []
@@ -102,8 +125,8 @@ for r, key in enumerate(["vc", "benzene"]):
         ax.set_xlim(LO * 0.8, HI); ax.set_ylim(LO * 0.8, HI); ax.set_aspect("equal")
         ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
         ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
-        rho = rho_site(g, PLUME_SCORE[key], key)
-        det = ~nd
+        rho = rho_site(g, PLUME_SCORE[key], key)   # printed, not drawn: within-monitor Spearman rho on all this monitor's days
+        det = ~nd   # the factor-of-10 share below counts detected samples only, with the unclipped prediction
         print(f"S2 {site} {key}: rho {rho:.2f}, n {len(g)}, non-detects {int(nd.sum())}, predicted < {LO}: {int(low.sum())}, "
               f"within a factor of 10 (detected): {np.mean((x.values[det] / y.values[det] >= 0.1) & (x.values[det] / y.values[det] <= 10)):.2f}")
         # 19 Nov 2026: no titles or headlines on the figures (co-author request); that text is in the captions.

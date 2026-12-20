@@ -1,13 +1,15 @@
-"""Figure 6 (poster Figure 7; renumbered 3 Nov 2026): study area map, now with the air monitors. Black and gray only:
-facilities are black squares, current residential monitors black circles, the in-complex monitor a gray circle and
+"""Study area map with the air monitors (the paper's Figure S1; poster Figure 7, package file Fig1_study_area_map).
+Facilities are black squares, the two community monitors blue circles, the in-complex monitor a gray circle and the
 earlier monitors hollow circles.
 
 Panel a is the poster's map (make_assets.study_map: 32 census tracts filled by county, the petrochemical complex,
 the TVA Shawnee plant, Calvert City). Panel b zooms on the complex: the five HYSPLIT-modeled facilities (release points
 read from the HYSPLIT CONTROL files) and the three current EPA AQS VOC monitors (validation/config.py MONITOR_SITES).
 
-Older monitors (hook): if EXTENDED/older_monitors/monitor_inventory.csv exists, every row with a latitude and longitude
-is drawn as a hollow marker in both panels (re-run this script after that file is written).
+Earlier monitors: EXTENDED/older_monitors/monitor_inventory.csv lists every monitor with 2011 to 2022 samples, which
+includes the three current ones. Rows at a current monitor's location are left out, and each of the others (Atmos
+Energy, TVA Substation, Lazy Daz, Bloodworth) is drawn as a hollow circle with the years it was sampled (2011 to
+2019 across the four).
 """
 import json
 import os
@@ -27,7 +29,7 @@ from matplotlib.patches import ConnectionPatch, Polygon, Rectangle  # noqa: E402
 
 WS = "/path/to/weather-varaible-analysis"
 OLDER = os.path.join(S.EXT, "older_monitors", "monitor_inventory.csv")
-COUNTY_COLORS = {"145": "#DCEAF6", "157": "#F7F7F7", "139": "#B9D4EC"}   # white and two blue tints   # light grays; counties are also labeled
+COUNTY_COLORS = {"145": "#DCEAF6", "157": "#F7F7F7", "139": "#B9D4EC"}   # white and two blue tints; counties are also labeled
 COUNTY_NAMES = {"145": "McCracken", "157": "Marshall", "139": "Livingston"}
 COMPLEX = (37.0486, -88.3480)
 ZOOM = dict(lon0=-88.395, lon1=-88.300, lat0=37.005, lat1=37.075)
@@ -55,6 +57,14 @@ def main():
     fac = F1.hysplit_facilities()
     mons = F1.monitor_sites()
     old = older_monitors()
+    if len(old):
+        # the inventory also lists the three current monitors (their 2011 to 2022 samples); they already have a filled
+        # circle, so only a monitor that is not current gets the hollow "earlier monitor" circle
+        cur = [(m["lat"], m["lon"]) for m in mons.values()]
+        at_current = np.array([any(abs(la - a) < 1e-3 and abs(lo - b) < 1e-3 for a, b in cur)
+                               for la, lo in zip(old.lat, old.lon)])
+        assert at_current.sum() == len(cur), "a current monitor is missing from the inventory"
+        old = old[~at_current]
     fig, (ax, bx) = plt.subplots(1, 2, figsize=(17, 7.6), gridspec_kw=dict(width_ratios=[1.25, 1]))
     rows = []
 
@@ -129,13 +139,14 @@ def main():
                    "TVA SUBSTATION": ("TVA Substation\n(2011-2019)", (10, -4), "left", "top"),
                    "LAZY DAZ": ("Lazy Daz\n(2011-2014)", (10, 0), "left", "center"),
                    "BLOODWORTH": ("Bloodworth\n(2011-2019)", (10, 0), "left", "center")}
+        assert set(o["name"].str.upper()) == set(old_lab), "an earlier monitor in the zoom box has no label"
         for _, r in o.iterrows():
             if r["name"].upper() in old_lab:
                 t, off, ha, va = old_lab[r["name"].upper()]
                 bx.annotate(t, (r.lon, r.lat), xytext=off, textcoords="offset points", ha=ha, va=va, fontsize=10,
                             color=S.GREY, zorder=9, bbox=dict(fc="white", ec="none", alpha=0.8, pad=1.0))
         for _, r in old.iterrows():
-            rows.append(dict(type="earlier AQS VOC monitor (before 2023)", name=r["name"], lat=r.lat, lon=r.lon))
+            rows.append(dict(type="earlier AQS VOC monitor (2011 to 2019)", name=r["name"], lat=r.lat, lon=r.lon))
     bx.set_xlim(ZOOM["lon0"], ZOOM["lon1"])
     bx.set_ylim(ZOOM["lat0"], ZOOM["lat1"])
     bx.set_aspect(1 / 0.8)
@@ -150,7 +161,7 @@ def main():
            Line2D([], [], marker="o", ms=12, color=S.GRAY_MID, mec="black", ls="none", label="In-complex AQS monitor")]
     if len(old):
         leg.append(Line2D([], [], marker="o", ms=11, mfc="none", mec=S.INK, mew=1.6, ls="none",
-                          label="Earlier VOC monitor (2011-2022)"))
+                          label="Earlier VOC monitor (2011-2019)"))
     bx.legend(handles=leg, loc="lower right", fontsize=11, frameon=True)
     F1.scalebar(bx, ZOOM["lon0"] + 0.006, ZOOM["lat0"] + 0.004, 1, ticks=[0, 0.5, 1])
     bx.set_title("b", loc="left", fontsize=14, weight="bold",

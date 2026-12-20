@@ -1,21 +1,30 @@
-"""Figure 1 data and Figure S1: weather drivers of odor complaints in Pittsburgh (citywide, daily).
+"""Paper Figure S2 (the file FigS1_weather_drivers_8panel) and the Pittsburgh daily table: weather drivers of odor
+complaints in Pittsburgh (citywide, daily). fig2b_weather_drivers_louisville.py imports this module and draws the
+paper's Figure S3 with the same functions.
 
-Since 2026-11-11 (DEVIATIONS 40) this reads the refit's own training panel, so Figure 1 uses the same weather the
+Since 2026-11-11 (DEVIATIONS 40) this reads the refit's own training panel, so the figure uses the same weather the
 model is trained on: training_panel_v2/zip_day_panel.parquet (Copernicus ERA5, one source per variable, boundary
 layer height in true feet; rain from Open-Meteo's ERA5), every Pittsburgh zip code in the panel (107).
 
   1. Citywide day: sum the zip codes' reports (every report, any rating); average each weather variable over the
      zip codes (each zip code carries its 0.25-degree cell's weather). DTR is the mean of the zip codes' daily
      max minus min. The panel holds complete local days only: N = 3,078 days, 2018-01-01 to 2026-06-05.
-  2. Bin each variable (temperature 5 F, solar 20 W/m2, RH 1 %, wind 1 mph, rain 0.05 in, DTR 1 F, BLH 500 ft,
-     pressure 1 hPa); drop bins with fewer than 3 days.
-  3. Plot mean daily complaints per bin. The daily-level Spearman rho and p (all days, unbinned) are written to the
-     data CSV and quoted in the caption, not drawn on the panels.
+  2. Group the days for each variable. bin_table() sorts the days by the variable and splits them into 20 groups
+     with (nearly) the same number of days, using pandas.qcut. A day that shares a value with others stays in one
+     group, so there are fewer groups when many days share a value (rainfall: many days have zero rain). Every day
+     is used and no group is dropped. The x position of a group is the mean of the variable over its days.
+     Fixed-width bins are no longer used for drawing. The bin widths in VARIABLES (temperature 5 F, solar 20 W/m2,
+     RH 1 %, wind 1 mph, rain 0.05 in, DTR 1 F, BLH 500 ft, pressure 1 hPa) now only fill the bin_width column of
+     the data CSV, set the decimals of bin_center (2 when the width is below 1, else 0), and set whole-mph bins in
+     the printed wind table. MIN_DAYS_PER_BIN is defined but not used.
+  3. Plot mean daily complaints per group (blue line and markers). The daily-level Spearman rho and p (all days,
+     unbinned) are written to the data CSV and quoted in the caption, not drawn on the panels. The rho of the group
+     means (the "binned rho" column of the printout) uses the same 20 equal-count groups.
 
 The earlier version of this script read the merged Open-Meteo file (ECMWF IFS weather, 61 zip codes, boundary layer
 height corrected from a double conversion); it is kept as fig2_weather_drivers_merged_file_2026-11-02.py.bak.
 
-Outputs: 06_figures/supplementary/FigS1_weather_drivers_8panel.{png,pdf} + _data.csv,
+Outputs: 06_figures/supplementary/FigS1_weather_drivers_8panel.{png,pdf} + _data.csv (the paper's Figure S2),
          02_analysis_datasets/pittsburgh_citywide_daily.csv (read by the main Figure 1)
 """
 import os
@@ -35,9 +44,10 @@ REPO = "/path/to/weather-varaible-analysis"
 SRC = os.path.join(REPO, "training_panel_v2", "zip_day_panel.parquet")
 PANEL_OUT = os.path.join(figstyle.PKG, "02_analysis_datasets", "pittsburgh_citywide_daily.csv")
 
-MIN_DAYS_PER_BIN = 3
+MIN_DAYS_PER_BIN = 3   # not used since the equal-count grouping in bin_table()
 
-# key, panel title, x label, bin width. The first four are the main figure, in poster order.
+# key, panel title, x label, bin width (the width no longer sets the groups; see bin_table()).
+# The first four are the main figure, in poster order.
 VARIABLES = [
     ("wind_speed", "Wind speed", "Daily mean wind speed (mph)", 1),
     ("boundary_layer_height", "Boundary layer height", "Daily mean boundary layer height (ft)", 500),
@@ -66,7 +76,8 @@ def citywide_daily():
 
 
 def bin_table(daily, key, width):
-    # 20 bins with the same number of days in each (fewer when many days share a value, as with rain); every day is used
+    # 20 groups with the same number of days in each (fewer when many days share a value, as with rain); every day is
+    # used. The width argument is not used here.
     q = pd.qcut(daily[key], 20, duplicates="drop")
     return daily.groupby(q, observed=True).agg(bin_center=(key, "mean"), mean_daily_complaints=("complaints", "mean"),
                                                n_days=("complaints", "size")).reset_index(drop=True)
@@ -81,7 +92,7 @@ def draw(daily, keys, stats, name, supplementary):
         title, xlabel, width = spec[key]
         b = bin_table(daily, key, width)
         rho, p = stats[key]
-        # Black and gray; the daily rho and p go in the caption and the data CSV, not on the panel.
+        # Blue line and markers; the daily rho and p go in the caption and the data CSV, not on the panel.
         ax.plot(b["bin_center"], b["mean_daily_complaints"], "-", color="#0072B2", lw=0.8)
         ax.plot(b["bin_center"], b["mean_daily_complaints"], "o", color="#0072B2", ms=3.8,
                 mec="black", mew=0.5)
@@ -124,6 +135,8 @@ def main():
         rho_b = spearmanr(b["bin_center"], b["mean_daily_complaints"])[0]
         print(f"{key:28s} {rho:+7.3f} {p:10.2e} {rho_b:+11.3f} {len(b):4d}")
 
+    # Whole-mph bins of the wind speed, printed from 12 mph up. Nothing is dropped here, so the printed text about
+    # bins under 3 days is out of date. This table is not drawn.
     all_wind = daily.groupby(daily["wind_speed"].round())["complaints"].agg(["mean", "size"])
     print("Wind 12-18 mph bins (mean, days; bins under 3 days are not plotted):")
     print(all_wind.loc[12:].round(1).to_string())
@@ -143,7 +156,7 @@ def main():
     print("saved", PANEL_OUT)
 
     # 2026-11-02 rebuild: the 4-panel main figure is drawn in the poster's style by 04_code/poster_figures/
-    # fig1_weather_drivers.py from the table written above; this script draws only the 8-panel S1.
+    # fig1_weather_drivers.py from the table written above; this script draws only the 8-panel figure (file FigS1, the paper's Figure S2).
     draw(daily, [k for k, *_ in VARIABLES], stats, "FigS1_weather_drivers_8panel", supplementary=True)
 
 
