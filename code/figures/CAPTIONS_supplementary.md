@@ -1,80 +1,55 @@
-# Supplementary figure captions (11 November 2026)
+# Supplementary figure and table captions
 
-Eight supplementary figures (S1 to S8). S1 and S2 are drawn in blue like the main figures; S3 to S8 are still black and gray. Test statistics are given in these
-captions, not on the figures. Each figure has a PNG (300 dpi), a PDF and a `_data.csv` of exactly what is plotted.
-Within-monitor Spearman rho is computed at each community monitor separately. Unless a caption says otherwise, the
-Calvert sample is the 156 sampling dates in 2023-2025 not used on the poster (271 monitor-days at the two community
-monitors). Since 11 November 2026 the ORI is the 2026 refit (DEVIATIONS 40); S8 still shows the earlier version.
+Captions as in the manuscript draft of 20 December 2026. Under each caption is the script in this repository that
+makes the figure or table and the file name it saves. The numbers quoted in a caption come from that script or from the
+analysis script named with it.
 
+Figure S1. Calvert City Study area. (a) The 32 census tracts in Marshall (white), McCracken (light blue), and Livingston (blue) counties covered by the public forecast. The box marks the area shown in (b). (b) The five facilities modeled in HYSPLIT (black squares) and the EPA air monitors. Johnson-Riley Road and Calvert City Elementary are the two community monitors (blue circles), LWD is inside the complex (gray circle), and hollow circles are the earlier monitors (sampled 2011 to 2019). The 2011 to 2022 test used Atmos Energy, Lazy Daz, and Bloodworth along with the earlier years at the two community monitors, and TVA Substation was set aside as an in-plant monitor.
 
-**Figure S1. All eight weather drivers (Pittsburgh).** Average daily Smell MyCity complaints, binned by each weather
-variable. Panels a to d repeat Figure 2.
-- N = 3,078 days, 1 January 2018 to 5 June 2026; reports from all 107 Pittsburgh zip codes; daily ERA5 weather averaged
-  over the zip codes (the refit's training data).
-- Each point is the mean over the days in one bin. The days are sorted by the weather variable and split into 20 bins
-  with the same number of days in each (fewer for rain, where many days share the value zero), so every day is included.
-- Spearman rho across all 3,078 individual days: (a) wind speed -0.30, (b) boundary layer height -0.42, (c) diurnal
-  temperature range +0.53, (d) temperature +0.28, (e) solar radiation +0.23, (f) relative humidity -0.14,
-  (g) precipitation -0.10, (h) surface pressure +0.15; all p < 0.001.
+Script: `code/poster_figures/fig7_study_area.py`, which saves `Fig1_study_area_map`.
 
-**Figure S2. HYSPLIT predictions against measurements, by monitor.** Measured against HYSPLIT-predicted daily vinyl
-chloride (a, b) and benzene (c, d) at Calvert City Elementary, 1.5 mi from the complex (a, c), and Johnson-Riley Road,
-0.55 mi (b, d), on the 141 sampling dates (282 monitor-days). Both axes
-are logarithmic and cover the same range, so the solid line marks where the prediction equals the measurement; points
-below it are predicted too high and points above it too low. Dotted lines mark a factor of 10 either side.
-- Filled points are detections. Open points are non-detects, plotted at half the smallest detected value in that panel.
-  Triangles at the left edge are days with a prediction below 0.01 µg/m³.
-- Vinyl chloride: Calvert City Elementary rho 0.49, Johnson-Riley Road 0.68 (n = 141 each). Benzene: 0.27 and 0.30.
-- Among detected samples, the prediction was within a factor of 10 of the measurement on 74% and 83% of days for vinyl
-  chloride (Elementary, Johnson-Riley) and 67% and 67% for benzene.
-- Measured values are converted from ppbC to µg/m³.
+Figure S2. Mean daily Smell MyCity reports in Pittsburgh by each of the eight weather variables tested, on 3,078 days from January 1, 2018 to June 5, 2026. For each panel the days were sorted by that variable and split into 20 groups with the same number of days (fewer for rainfall, where many days share the value zero), and each point is one group.
 
-**Figure S3. Estimates by year and monitor.** Within-monitor Spearman rho with 95% CIs (1,000 bootstrap resamples of
-monitor-days) for the ORI (2026 refit; black, top row) and HYSPLIT (gray, bottom row), for vinyl chloride and benzene.
-- Both models are scored on the same 271 monitor-days.
-- 2025 covers July to December only, because January to June 2025 were the poster's dates.
+Script: `code/figures/fig2_weather_drivers.py`, which saves `FigS1_weather_drivers_8panel`.
 
-**Figure S4. Every measured chemical against the ORI (exploratory).** Within-monitor Spearman rho between the ORI and each
-of the 25 chemicals measured at the two community monitors, on the test dates on which both were sampled (refit ORI).
-- 230 monitor-days for most chemicals. Five were not reported on every date: 1,2,4-trimethylbenzene (78 monitor-days),
-  acetonitrile (190), styrene (198), methyl isobutyl ketone (218) and 1,2,4-trichlorobenzene (226).
-- Filled black: q < 0.05 (Benjamini-Hochberg across the 25 chemicals). Open: q ≥ 0.05. Gray squares: long-lived
-  background gases used as negative controls (three CFCs, carbon tetrachloride, dichloromethane).
-- 14 of the 20 other chemicals have q < 0.05. Thirteen are positive, led by 1,2,4-trimethylbenzene 0.64, m/p-xylene
-  0.47, ethylene dichloride 0.47, 1,3-butadiene 0.46, benzene 0.44 and vinyl chloride 0.43. Chloromethane is negative
-  (-0.20).
-- No negative control has q < 0.05; their rho values run from -0.01 to +0.11.
+Figure S3. Mean daily Smell MyCity reports in Louisville by each of the eight weather variables tested, on 2,654 days from March 1, 2019 to June 5, 2026. Drawn as in Figure S2.
 
-**Figure S5. The ORI against standard trapping indices and locally trained models (exploratory).** Within-monitor Spearman
-rho (mean of the two monitors) with 95% CIs from 1,000 date-cluster bootstrap resamples, on the 271 monitor-days. Rows
-are ordered by the vinyl chloride score.
-- Black: the ORI, transferred with no local data. Gray circles: standard trapping and wind indices, which also need no
-  local data. Open diamonds: measures that use the Calvert monitor history.
-- Vinyl chloride: hours downwind of the complex (0.70), hours downwind in calm wind (0.58) and the ridge model trained
-  on Calvert monitors (0.48) rank above the ORI (0.44, CI 0.30 to 0.56).
-- Benzene: the ORI ranks first (0.41, CI 0.27 to 0.53); next is the composite of all indices (0.40).
-- Total VOC: hours downwind 0.45, the ridge model 0.43, hours downwind in calm wind 0.38, the ORI 0.37 (CI 0.26 to 0.50).
+Script: `code/figures/fig2b_weather_drivers_louisville.py`, which saves `FigS_weather_drivers_8panel_louisville`.
 
-**Figure S6. HYSPLIT and the difference between the two monitors.** For each of the 115 dates on which both monitors
-were sampled, HYSPLIT's predicted Johnson-Riley minus Elementary difference against the measured difference.
-- Spearman rho: vinyl chloride 0.65, benzene 0.00.
+Figure S4. Training Report. Mean Smell MyCity reports per zip code day (white bars) and the percent of zip code days that were odor events (blue line), by tenth of the out-of-sample ORI, in (a) Pittsburgh (329,346 zip code days, 12.7% odor events overall) and (b) Louisville (95,544 zip code days, 5.4% overall).
 
-**Figure S7. HYSPLIT magnitude by species.** Mean HYSPLIT prediction divided by mean measured concentration, by species
-and monitor (log scale; 1 means predicted equals measured). Non-detects count as 0. Open circles: Calvert City
-Elementary. Gray squares: Johnson-Riley Road.
-- Elementary and Johnson-Riley, in that order: vinyl chloride 5.8 and 1.4; benzene 2.1 and 5.4; ethylene dichloride
-  0.64 and 0.73; 1,3-butadiene 2.6 and 6.1; chloroform 0.11 and 0.14; tetrachloroethylene 0.65 and 0.08.
-- Chloroform and tetrachloroethylene were detected on 1 to 10% of monitor-days, so those ratios rest on few detections.
-  Trichloroethylene was never detected and is not shown.
-- Over all 189 HYSPLIT dates, the ratios are vinyl chloride 6.1 and 1.4 and ethylene dichloride 0.66 and 0.78
-  (HYSPLIT_SETTINGS.md).
+Script: `code/poster_figures/fig2_calibration_deciles.py`, which saves `Fig3_calibration_in_training_city`.
 
-**Figure S8. Forecast lead time (earlier version of the ORI).** Within-monitor Spearman rho between archived real
-forecasts from the earlier ORI, issued 0 to 5 days ahead, and measured vinyl chloride (black, solid) and benzene (gray,
-dashed). Not redone for the refit: archived forecasts exist for it only on the day of issue, where it ranked days as
-well as on reanalysis (55 dates from September 2024: vinyl chloride 0.52 vs 0.47, benzene 0.50 vs 0.49).
-- 64 monitor-days from 3 September 2024 onward. Forecasts are from Open-Meteo's archives; at leads of 1 day or more,
-  boundary layer height comes from the lead-0 run.
-- Vinyl chloride: 0.44, 0.45, 0.39 and 0.41 at 0, 1, 3 and 5 days ahead.
-- Benzene: 0.68, 0.58, 0.67 and 0.72.
-- All p ≤ 0.015.
+Figure S5. Mean measured total VOC, vinyl chloride, and benzene on lower-risk (white) and higher-risk (blue) forecast days at the two community monitors, on 141 sampling dates in 2023 to 2025 (282 monitor-days). Days are split at each monitor's own median ORI, and the bars pool the two monitors. At Elementary alone the ratios were 1.1 for total VOC, 2.8 for vinyl chloride, and 1.4 for benzene, and at Johnson-Riley alone they were 1.5, 2.9, and 1.4. The pooled differences all had p < 0.001 (dates shuffled jointly across the two monitors).
+
+Script: `code/poster_figures/fig3_transfer_to_calvert.py`, which saves `Fig4_transfer_to_Calvert_City`.
+
+Figure S6. The ORI and the days with a Smell MyCity odor report at the most-reported location near Calvert City, June 6 to October 15, 2026. The location filed 29 of the 36 odor reports (rated 2 or higher) in this period, one on each of 29 days. Twelve of those days (41%) and 33 of the 103 other days (32%) were over the alert line (Fisher's exact test, p = 0.38).
+
+Script: `code/analysis/local_reports_vs_ori_figure.py`, with the counts and the test from `code/analysis/local_reports_vs_ori.py`. The reports are pulled by `code/analysis/pull_local_reports.py`.
+
+Figure S7. The share of monitor-days that were high total VOC days (at or above that monitor's 75th percentile) below and above each monitor's median ORI (a) and median HYSPLIT prediction (b), on the same 282 monitor-days (141 dates, 2023 to 2025). ORI: 15% vs 36%. HYSPLIT: 15% vs 36%. Both p < 0.001 (Cochran-Mantel-Haenszel test stratified by monitor). For total VOC the HYSPLIT prediction is the sum of the seven modeled chemicals.
+
+Script: `code/poster_figures/fig4_both_models.py`, which saves `FigA1_both_models_same_monitor_days`.
+
+Figure S8. The same comparison as Figure S7 for vinyl chloride (a, b) and benzene (c, d). High vinyl chloride days must also be detections. Because many samples share the same value, 28% of vinyl chloride and 37% of benzene monitor-days counted as high days. Vinyl chloride: ORI 13% vs 44%, HYSPLIT 8% vs 49%, both p < 0.001. Benzene: ORI 24% vs 51% (p < 0.001), HYSPLIT 31% vs 44% (p = 0.03).
+
+Script: `code/poster_figures/fig4_both_models.py`, which saves `FigA2_both_models_vinyl_chloride_and_benzene`.
+
+Figure S9. Measured against HYSPLIT-predicted daily concentrations of vinyl chloride (a, b) and benzene (c, d) at Calvert City Elementary (a, c) and Johnson-Riley Road (b, d), on the 141 sampling dates (282 monitor-days). Both axes are logarithmic and cover the same range, so the solid line marks where the prediction equals the measurement, and points below it are predicted too high. Dotted lines mark a factor of 10 either side. Non-detects are plotted at half the smallest detected value in that panel. Predictions below 0.01 µg/m³ are plotted at 0.01 as left-pointing triangles. Spearman's ρ for vinyl chloride was 0.49 at Elementary and 0.68 at Johnson-Riley, and for benzene 0.27 and 0.30. The ρ values use the measured and predicted values, not the plotted positions. Measured values are converted from ppbC to µg/m³.
+
+Script: `code/figures/calvert_figures.py` (its S2 block), which saves `FigS2_hysplit_predicted_vs_measured`.
+
+## Tables
+
+Table S1. Results for the earlier version of the ORI. Within-monitor Spearman's ρ with measured concentrations, averaged over monitors, for the earlier version of the ORI (fit in July 2026 on weather data that mixed sources and units, and used on the public forecast until November 2026). P values are from a joint date permutation. The results in the paper use the 2026 refit, which showed no detectable difference from this version (vinyl chloride -0.02, 95% CI -0.08 to 0.03; benzene -0.05, 95% CI -0.12 to 0.02). On the same 282 monitor-days the earlier version differed from HYSPLIT by -0.14 (95% CI -0.26 to -0.03) for vinyl chloride and 0.21 (95% CI 0.06 to 0.36) for benzene.
+
+Scripts: `code/analysis/score_all_dates.py`, `code/analysis/rerun_standard_source.py`, `code/analysis/run_extended.py` and `code/analysis/score_nov2026_c.py` (with `code/analysis/older_monitors/`).
+
+Table S2. Differences between the scores in Figure 1 on the same 282 monitor-days (141 dates, 2023 to 2025). Values are the difference in within-monitor Spearman's ρ, the first score minus the second, with bootstrap 95% CI from resampled dates. For the ORI minus HYSPLIT, the differences for the other pollutants in Figure 1a were -0.21 (-0.34 to -0.08) for EDC, 0.16 (0.04 to 0.29) for 1,3-butadiene, and 0.04 (-0.08 to 0.16) for total VOC. The model fit to the Calvert City monitors scored 0.67 for vinyl chloride and 0.56 for benzene. These comparisons were chosen after the individual results were known and are not adjusted for multiple comparisons.
+
+Scripts: `code/analysis/score_all_dates_refit.py` and `code/analysis/paper_review_checks.py`. `code/analysis/table_s2_unrounded.py` repeats the differences without rounding.
+
+Table S3. The ORI compared with stagnation and inversion measures at the two community monitors (141 dates, 282 monitor-days, 2023 to 2025). Values are within-monitor Spearman's ρ. Differences are the ORI minus the measure, with bootstrap 95% CI from resampled dates. These comparisons were chosen after the main results were known and are not adjusted for multiple comparisons.
+
+Script: `code/analysis/paper_review_checks.py`. `code/analysis/table_s3_unrounded.py` repeats it without rounding.
