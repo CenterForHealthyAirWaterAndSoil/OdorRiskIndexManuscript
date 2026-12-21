@@ -10,3 +10,7 @@ requests
 cdsapi
 pillow
 pyarrow
+shapely
+openpyxl
+holidays
+herbie-data  # HRRR downloads for the HYSPLIT runs (imported as herbie)
